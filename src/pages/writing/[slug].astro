@@ -14,7 +14,7 @@ const settings = (await getSettings()) || {}
 const name = settings.name || 'Shoyaib'
 const seo = article.seo || {}
 /** Explainer videos shown above an article's text, keyed by slug. */
-const articleVideos: Record<string, {src: string, poster: string, caption: string}> = {
+const articleVideos: Record<string, {src: string, poster: string, caption: string, credit?: string}> = {
   'stop-thinking-start-doing': {
     src: 'https://d2ol7oe51mr4n9.cloudfront.net/user_3LsiN58dH9mYFdyytliWZwrUHhp/4bdc969c-b1ff-4841-9331-a74fc4d9a299.mp4',
     poster: 'https://d2ol7oe51mr4n9.cloudfront.net/user_3LsiN58dH9mYFdyytliWZwrUHhp/371bcf93-f725-4fa4-aced-ae49f3fb9981.jpg',
@@ -24,6 +24,12 @@ const articleVideos: Record<string, {src: string, poster: string, caption: strin
     src: 'https://d2ol7oe51mr4n9.cloudfront.net/user_3LsiN58dH9mYFdyytliWZwrUHhp/d0a27ec7-7dcd-4ddd-9700-d0ae53b84f4f.mp4',
     poster: 'https://d2ol7oe51mr4n9.cloudfront.net/user_3LsiN58dH9mYFdyytliWZwrUHhp/8d6d3de3-780f-4bd4-9a27-3c2b089ce47a.jpg',
     caption: 'Watch the idea in 90 seconds: when bread is no longer the question',
+  },
+  'delusional-self-belief': {
+    src: 'https://d2ol7oe51mr4n9.cloudfront.net/user_3LsiN58dH9mYFdyytliWZwrUHhp/e1dfa951-b1f0-48e7-a8fb-72d611e2c353.mp4',
+    poster: 'https://d2ol7oe51mr4n9.cloudfront.net/user_3LsiN58dH9mYFdyytliWZwrUHhp/062cee2e-84f5-435e-8ec4-5e395c88b3ed.jpg',
+    caption: 'Watch the idea in 94 seconds: delusional self-belief',
+    credit: 'With thanks to Himeesh Madaan. The idea in this video and article comes from his talk on delusional self-belief. All credit for the original idea goes to him.',
   },
 }
 const video = articleVideos[article.slug]
@@ -58,6 +64,7 @@ const video = articleVideos[article.slug]
         <figure class="article-video-card">
           <video src={video.src} poster={video.poster} controls playsinline preload="metadata"></video>
           <figcaption>&#9654; {video.caption}</figcaption>
+          {video.credit && <p class="article-video-credit">&#128591; {video.credit}</p>}
         </figure>
       </div>
     </section>
@@ -77,6 +84,7 @@ const video = articleVideos[article.slug]
 
 <style>
   .article-video { padding: 0 0 1.5rem; }
+  .article-video-credit { margin: 10px 4px 0; font-size: 0.9rem; line-height: 1.5; color: var(--text-dim, #3d4b63); text-align: center; font-style: italic; }
   .article-video-card { margin: 0; padding: 12px; border-radius: 22px; background: var(--glass-bg, rgba(255, 255, 255, 0.6)); border: 1px solid var(--glass-border, rgba(255, 255, 255, 0.75)); box-shadow: var(--glass-shadow, 0 10px 40px rgba(11, 31, 68, 0.08)); }
   .article-video-card video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 14px; background: #000; }
   .article-video-card figcaption { margin: 10px 6px 2px; text-align: center; font-size: 0.95rem; font-weight: 600; color: var(--bone-dim, #3d4b63); }
